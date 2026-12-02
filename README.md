@@ -1,1 +1,1 @@
-# Frank-Wolf-Algorithm
+# Frank-Wolfe-Algorithm
