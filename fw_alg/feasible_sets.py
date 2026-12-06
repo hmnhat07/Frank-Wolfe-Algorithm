@@ -6,8 +6,6 @@ Mỗi tập cung cấp bốn thao tác mà Algorithm 1 cần:
     max_step(u, p)  — theta_bar = sup{θ ≥ 0 : u + θp ∈ U}                   (Bước 2)
     contains(u)     — kiểm tra u ∈ U
 """
-_EPS = 1e-15
-_TINY = 1e-200
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -15,6 +13,7 @@ from abc import ABC, abstractmethod
 import numpy as np
 
 _EPS = 1e-15
+_TINY = 1e-200
 
 
 class FeasibleSet(ABC):
