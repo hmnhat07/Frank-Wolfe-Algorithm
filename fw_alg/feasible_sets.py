@@ -6,6 +6,8 @@ Mỗi tập cung cấp bốn thao tác mà Algorithm 1 cần:
     max_step(u, p)  — theta_bar = sup{θ ≥ 0 : u + θp ∈ U}                   (Bước 2)
     contains(u)     — kiểm tra u ∈ U
 """
+_EPS = 1e-15
+_TINY = 1e-200
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -61,7 +63,8 @@ class Box(FeasibleSet):
 
     def max_step(self, u: np.ndarray, p: np.ndarray) -> float:
         steps = np.full(u.shape, np.inf)
-        pos, neg = p > _EPS, p < -_EPS
+        pos = (p > _EPS) | ((p > _TINY) & (self.hi - u > 1e-12))
+        neg = (p < -_EPS) | ((p < -_TINY) & (u - self.lo > 1e-12))
         steps[pos] = (self.hi[pos] - u[pos]) / p[pos]
         steps[neg] = (self.lo[neg] - u[neg]) / p[neg]
         return float(max(np.min(steps), 0.0))
@@ -103,12 +106,13 @@ class ScaledSimplex(FeasibleSet):
 
     def max_step(self, u: np.ndarray, p: np.ndarray) -> float:
         best = np.inf
-        neg = p < -_EPS
+        neg = (p < -_EPS) | ((p < -_TINY) & (u > 1e-12))
         if np.any(neg):
             best = min(best, float(np.min(-u[neg] / p[neg])))
         sp = float(p.sum())
-        if sp > _EPS:
-            best = min(best, (self.r - float(u.sum())) / sp)
+        slack = self.r - float(u.sum())
+        if sp > _EPS or (sp > _TINY and slack > 1e-12):
+            best = min(best, slack / sp)
         return max(best, 0.0)
 
     def contains(self, u: np.ndarray, tol: float = 1e-10) -> bool:
