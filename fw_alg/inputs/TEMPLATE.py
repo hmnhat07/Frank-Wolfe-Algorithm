@@ -40,6 +40,6 @@ tol = 1e-6                      # ngưỡng dừng
 max_iter = 10000                # số vòng lặp tối đa
 
 # ---- Tham số riêng của Algorithm 2 (chỉ dùng khi chạy --algo 2) -----
-# K = 5                         # số vòng lặp trong tối đa của Direction Pursuit
-# tau = 0.9                     # ngưỡng kích hoạt boosting, 0 < tau < 1
-# align_tol = 1e-3              # mức cải thiện cosin tối thiểu (δ trong bài, bài không nêu giá trị)
+K = 5                         # số vòng lặp trong tối đa của Direction Pursuit
+tau = 0.9                     # ngưỡng kích hoạt boosting, 0 < tau < 1
+align_tol = 1e-3              # mức cải thiện cosin tối thiểu (δ trong bài, bài không nêu giá trị)

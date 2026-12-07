@@ -90,11 +90,20 @@ def solve_alg1(problem: VIProblem, gamma: float, tol: float, max_iter: int) -> R
         t0 = time.perf_counter()
         theta_hat, theta_bar, theta_star = step_size(d, p, u, U, L)  # Bước 2
         v = u + theta_hat * p
+        if not U.contains(v, tol=1e-12):
+            v = U.project(v)
         g = G(v)
         g_norm = float(np.linalg.norm(g))
         if g_norm <= _ZERO:
             u = v
             elapsed += time.perf_counter() - t0
+            err_v = (float(np.linalg.norm(u - problem.u_star))
+                     if use_star else max(0.0, float(g @ (u - U.lmo(g)))))
+            errors.append(err_v)
+            times.append(elapsed)
+            if keep_iter:
+                iterates.append(u.copy())
+            k += 1
             stop_reason = "G(v_k) = 0: v_k là nghiệm (Định lý 3.7(ii))"
             break
         u_next, delta = correction(u, v, g, gamma, U)               # Bước 3

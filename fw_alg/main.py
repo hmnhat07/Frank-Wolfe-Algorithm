@@ -1,3 +1,4 @@
+from __future__ import annotations
 """Điểm vào chương trình.
 
 Cách dùng:
@@ -6,7 +7,7 @@ Cách dùng:
     python main.py inputs/example_4_1.py --algo 1 2        # chạy và so sánh
     python main.py inputs/bai_cua_toi.py --algo 2 --set K=10 --set tau=0.8 --no-plot
 """
-from __future__ import annotations
+
 
 import argparse
 import sys
